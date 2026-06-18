@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VaultKey — Password Generator</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-icon">🔐</span>
+        <h1>VaultKey</h1>
+      </div>
+      <p class="subtitle">Generate secure passwords instantly</p>
+    </header>
+
+    <main class="main">
+      <div class="password-display">
+        <output id="passwordOutput" class="password-text">Click Generate</output>
+        <button class="btn btn-copy" id="copyBtn" title="Copy to clipboard">
+          <span id="copyIcon">📋</span>
+          <span id="copyLabel">Copy</span>
+        </button>
+      </div>
+
+      <div class="strength-section">
+        <div class="strength-header">
+          <span>Password Strength</span>
+          <span class="strength-label" id="strengthLabel">—</span>
+        </div>
+        <div class="strength-bar">
+          <div class="strength-fill" id="strengthFill"></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="control-group">
+          <div class="control-header">
+            <label for="lengthSlider">Length</label>
+            <span class="length-value" id="lengthValue">16</span>
+          </div>
+          <input type="range" id="lengthSlider" min="8" max="64" value="16">
+        </div>
+
+        <div class="toggles">
+          <label class="toggle">
+            <input type="checkbox" id="uppercase" checked>
+            <span class="toggle-track"></span>
+            <span class="toggle-label">Uppercase (A-Z)</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="lowercase" checked>
+            <span class="toggle-track"></span>
+            <span class="toggle-label">Lowercase (a-z)</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="numbers" checked>
+            <span class="toggle-track"></span>
+            <span class="toggle-label">Numbers (0-9)</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="symbols" checked>
+            <span class="toggle-track"></span>
+            <span class="toggle-label">Symbols (!@#$...)</span>
+          </label>
+        </div>
+
+        <button class="btn btn-generate" id="generateBtn">Generate Password</button>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
